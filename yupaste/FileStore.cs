@@ -54,6 +54,14 @@ public sealed class FileStore
         }
     }
 
+    public StoredFile? Find(string id)
+    {
+        lock (_lock)
+        {
+            return _files.Find(f => f.Id == id);
+        }
+    }
+
     public bool Remove(string id)
     {
         lock (_lock)

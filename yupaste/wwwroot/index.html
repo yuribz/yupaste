@@ -83,7 +83,7 @@
     text-decoration: none;
   }
   button:active, a.button:active { opacity: 0.85; }
-  button.secondary {
+  button.secondary, a.button.secondary {
     background: transparent;
     color: var(--fg);
     border: 1px solid var(--border);
@@ -231,7 +231,7 @@
     color: var(--muted);
     white-space: nowrap;
   }
-  #fileList button {
+  #fileList button, #fileList a.button {
     padding: 4px 10px;
     font-size: 0.8rem;
   }
@@ -467,6 +467,12 @@
       size.className = 'size';
       size.textContent = formatBytes(file.size);
 
+      const download = document.createElement('a');
+      download.className = 'button secondary';
+      download.href = '/api/files/' + encodeURIComponent(file.id) + '/download';
+      download.textContent = 'Download';
+      download.setAttribute('aria-label', 'Download ' + file.name);
+
       const remove = document.createElement('button');
       remove.className = 'secondary';
       remove.textContent = 'Remove';
@@ -474,7 +480,7 @@
       remove.addEventListener('click', () => removeFile(file.id));
 
       const item = document.createElement('li');
-      item.append(name, size, remove);
+      item.append(name, size, download, remove);
       return item;
     }));
   }

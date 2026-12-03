@@ -5,9 +5,9 @@ same network. One text box, shared by everyone connected: hit **Upload** to push
 edits to all other viewers, or **Copy to clipboard** to grab the current contents.
 
 It can also host files: drop them on the page and anyone connected can download
-them. One file downloads as-is; several download together as a zip. Files share a
-64 MB limit, shown by the gauge on the page, and **Allow 128 MB** raises it. To go
-back to 64 MB, first remove files until they fit.
+them, one at a time or all together as a zip. Files share a 64 MB limit, shown by
+the gauge on the page, and **Allow 128 MB** raises it. To go back to 64 MB, first
+remove files until they fit.
 
 yupaste shuts itself down after 15 minutes without activity, so a forgotten instance
 doesn't stay exposed on the network.

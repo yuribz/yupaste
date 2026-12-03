@@ -184,6 +184,15 @@ static void MapFileEndpoints(WebApplication app)
             ? Results.Ok(ToFilesResponse(store, activity))
             : Results.Conflict(ToFilesResponse(store, activity)));
 
+    app.MapGet("/api/files/{id}/download", (string id, HttpContext context, FileStore store) =>
+    {
+        if (store.Find(id) is not StoredFile file) return Results.NotFound();
+
+        // Always an attachment: an uploaded HTML file must never render on this origin.
+        context.Response.Headers.XContentTypeOptions = "nosniff";
+        return Results.File(file.Content, "application/octet-stream", file.Name);
+    });
+
     app.MapGet("/api/files/download", async (HttpContext context, FileStore store) =>
     {
         var files = store.Snapshot().Files;
